@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom animations for call status indicators */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Status badge animations */
+.status-ready {
+  @apply bg-blue-500 animate-pulse-slow;
+}
+
+.status-connecting {
+  @apply bg-yellow-500 animate-pulse;
+}
+
+.status-connected {
+  @apply bg-green-500;
+}
+
+.status-ended {
+  @apply bg-gray-500;
+}

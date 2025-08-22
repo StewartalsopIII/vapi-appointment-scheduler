@@ -1,0 +1,39 @@
+{
+  "name": "vapi-appointment-scheduler",
+  "version": "1.0.0",
+  "description": "VAPI Voice Appointment Scheduler for Vibe Coding Course",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit",
+    "docker:build": "docker build -t vapi-appointment-scheduler .",
+    "docker:run": "docker run -p 3000:3000 vapi-appointment-scheduler",
+    "docker:dev": "docker-compose up --build",
+    "docker:prod": "docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "ssl:init": "chmod +x scripts/init-letsencrypt.sh && ./scripts/init-letsencrypt.sh",
+    "deploy": "npm run build && npm run docker:prod"
+  },
+  "dependencies": {
+    "next": "14.2.5",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@vapi-ai/web": "^2.3.8",
+    "lucide-react": "^0.263.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.1.6",
+    "@types/node": "^20.4.8",
+    "@types/react": "^18.2.18",
+    "@types/react-dom": "^18.2.7",
+    "autoprefixer": "^10.4.14",
+    "eslint": "^8.46.0",
+    "eslint-config-next": "14.2.5",
+    "postcss": "^8.4.27",
+    "tailwindcss": "^3.3.3"
+  }
+}

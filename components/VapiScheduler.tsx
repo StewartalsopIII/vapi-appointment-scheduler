@@ -18,20 +18,11 @@ import {
 // VAPI types
 type CallStatus = 'idle' | 'connecting' | 'connected' | 'ended';
 
-// Vapi interface
-interface Vapi {
-  start: (assistantId: string) => Promise<void>;
-  stop: () => Promise<void>;
-  setMuted: (muted: boolean) => void;
-  on: (event: string, callback: (data?: any) => void) => void;
-  off: (event: string, callback: (data?: any) => void) => void;
-}
-
 export default function VapiScheduler() {
   const [callStatus, setCallStatus] = useState<CallStatus>('idle');
   const [isMuted, setIsMuted] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [vapi, setVapi] = useState<Vapi | null>(null);
+  const [vapi, setVapi] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const availableDates = [
